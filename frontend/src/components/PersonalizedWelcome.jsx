@@ -23,9 +23,7 @@ export default function PersonalizedWelcome({ user, healthProfile, currentAQI })
 
       const aqiLevel = aqi.aqi;
       const conditions = profile?.health_conditions || [];
-      const hasHealthConditions = conditions.length > 0 && !conditions.includes('none');
-
-      // Base message on AQI level
+      const hasHealthConditions = conditions.length > 0 && !conditions.includes('none');
       let msg = '';
       
       if (aqiLevel === 1) {
@@ -76,13 +74,9 @@ export default function PersonalizedWelcome({ user, healthProfile, currentAQI })
 
     const generateWelcomeMessage = async () => {
       try {
-        setLoading(true);
-        
-        // Set emoji based on AQI
+        setLoading(true);
         const aqiLevel = currentAQI?.aqi || 0;
-        setEmoji(getAQIEmoji(aqiLevel));
-
-        // Try to get AI-generated message from backend
+        setEmoji(getAQIEmoji(aqiLevel));
         if (healthProfile && currentAQI) {
           try {
             const token = localStorage.getItem('token');
@@ -106,9 +100,7 @@ export default function PersonalizedWelcome({ user, healthProfile, currentAQI })
           } catch {
             console.log('AI message unavailable, using fallback');
           }
-        }
-
-        // Fallback to rule-based message
+        }
         const fallbackMessage = generateFallbackMessage(healthProfile, currentAQI);
         setMessage(fallbackMessage);
         setLoading(false);

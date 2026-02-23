@@ -1,11 +1,6 @@
-/**
- * Static Fallback Messages
- * Provides fallback messages when Gemini API is unavailable
- */
 
-/**
- * Static congratulations messages for each badge
- */
+
+
 export const BADGE_CONGRATULATIONS = {
   'daily_streak_7': [
     "Amazing! You've checked the AQI for 7 days straight! 🔥 Building this healthy habit shows real commitment to protecting your health.",
@@ -49,11 +44,7 @@ export const BADGE_CONGRATULATIONS = {
   ]
 };
 
-/**
- * Get a random congratulations message for a badge
- * @param {string} badgeId - The badge identifier
- * @returns {string} Congratulations message
- */
+
 export function getBadgeCongratulations(badgeId) {
   const messages = BADGE_CONGRATULATIONS[badgeId];
   if (!messages || messages.length === 0) {
@@ -62,9 +53,7 @@ export function getBadgeCongratulations(badgeId) {
   return messages[Math.floor(Math.random() * messages.length)];
 }
 
-/**
- * Static quiz feedback templates based on score ranges
- */
+
 export const QUIZ_FEEDBACK_TEMPLATES = {
   perfect: [
     "Perfect score! You have excellent knowledge about air quality. Keep using this knowledge to protect your health!",
@@ -88,11 +77,7 @@ export const QUIZ_FEEDBACK_TEMPLATES = {
   ]
 };
 
-/**
- * Get quiz feedback based on score
- * @param {number} score - Score percentage (0-100)
- * @returns {string} Feedback message
- */
+
 export function getQuizFeedback(score) {
   let category;
   if (score === 100) {
@@ -110,9 +95,7 @@ export function getQuizFeedback(score) {
   return template.replace('{score}', score);
 }
 
-/**
- * Static motivational messages for badge progress
- */
+
 export const BADGE_MOTIVATION_TEMPLATES = {
   justStarted: [
     "You're just getting started! Keep going to unlock the {badgeName} badge.",
@@ -131,12 +114,7 @@ export const BADGE_MOTIVATION_TEMPLATES = {
   ]
 };
 
-/**
- * Get motivational message for badge progress
- * @param {Object} badge - Badge object with name and threshold
- * @param {number} currentProgress - Current progress value
- * @returns {string} Motivational message
- */
+
 export function getBadgeMotivation(badge, currentProgress) {
   const remaining = badge.threshold - currentProgress;
   const percent = Math.round((currentProgress / badge.threshold) * 100);
@@ -159,9 +137,7 @@ export function getBadgeMotivation(badge, currentProgress) {
     .replace('{percent}', percent);
 }
 
-/**
- * Static quiz recommendations based on user profile
- */
+
 export const QUIZ_RECOMMENDATIONS = {
   children: {
     quizId: 'kids_adventure',
@@ -185,14 +161,8 @@ export const QUIZ_RECOMMENDATIONS = {
   }
 };
 
-/**
- * Get quiz recommendation based on user profile
- * @param {Object} userProfile - User's health profile
- * @param {Array} completedQuizzes - Array of completed quiz IDs
- * @returns {Object} Recommendation with quizId and reason
- */
-export function getQuizRecommendation(userProfile, completedQuizzes = []) {
-  // Filter out completed quizzes
+
+export function getQuizRecommendation(userProfile, completedQuizzes = []) {
   const available = Object.entries(QUIZ_RECOMMENDATIONS)
     .filter(([_, rec]) => !completedQuizzes.includes(rec.quizId));
   
@@ -201,9 +171,7 @@ export function getQuizRecommendation(userProfile, completedQuizzes = []) {
       quizId: 'general_knowledge',
       reason: "You've completed many quizzes! Try this one to refresh your knowledge."
     };
-  }
-  
-  // Recommend based on profile
+  }
   if (userProfile) {
     const { age, healthConditions, activityLevel } = userProfile;
     
@@ -226,16 +194,12 @@ export function getQuizRecommendation(userProfile, completedQuizzes = []) {
       const athleteRec = available.find(([key]) => key === 'athletes');
       if (athleteRec) return athleteRec[1];
     }
-  }
-  
-  // Default to first available or general
+  }
   const generalRec = available.find(([key]) => key === 'general');
   return generalRec ? generalRec[1] : available[0][1];
 }
 
-/**
- * Static badge collection summary messages
- */
+
 export const BADGE_COLLECTION_SUMMARIES = {
   none: [
     "Your badge collection journey is just beginning! Start by checking the AQI daily to earn your first badge.",
@@ -259,12 +223,7 @@ export const BADGE_COLLECTION_SUMMARIES = {
   ]
 };
 
-/**
- * Get badge collection summary
- * @param {number} earnedCount - Number of badges earned
- * @param {number} totalCount - Total number of badges
- * @returns {string} Summary message
- */
+
 export function getBadgeCollectionSummary(earnedCount, totalCount) {
   const percent = Math.round((earnedCount / totalCount) * 100);
   
@@ -288,9 +247,7 @@ export function getBadgeCollectionSummary(earnedCount, totalCount) {
     .replace('{percent}', percent);
 }
 
-/**
- * Static quiz explanation enhancements
- */
+
 export const QUIZ_EXPLANATION_TIPS = {
   general: [
     "Remember: Understanding air quality helps you make better decisions for your health.",
@@ -319,12 +276,7 @@ export const QUIZ_EXPLANATION_TIPS = {
   ]
 };
 
-/**
- * Get enhanced quiz explanation
- * @param {string} baseExplanation - The base explanation from the quiz
- * @param {string} audience - Target audience (children, asthma, seniors, athletes, general)
- * @returns {string} Enhanced explanation with tip
- */
+
 export function getEnhancedQuizExplanation(baseExplanation, audience = 'general') {
   const tips = QUIZ_EXPLANATION_TIPS[audience] || QUIZ_EXPLANATION_TIPS.general;
   const tip = tips[Math.floor(Math.random() * tips.length)];

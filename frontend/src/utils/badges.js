@@ -1,7 +1,4 @@
-/**
- * Badge Definitions and Utilities
- * Defines all badge types and provides helper functions for badge management
- */
+
 
 export const BADGE_DEFINITIONS = [
   {
@@ -78,47 +75,29 @@ export const BADGE_DEFINITIONS = [
   }
 ];
 
-/**
- * Get badge definition by ID
- * @param {string} badgeId - The unique identifier of the badge
- * @returns {Object|null} Badge definition object or null if not found
- */
+
 export const getBadgeById = (badgeId) => {
   return BADGE_DEFINITIONS.find(badge => badge.id === badgeId) || null;
 };
 
-/**
- * Check if a user is eligible for a badge based on their progress
- * @param {string} badgeId - The unique identifier of the badge
- * @param {Object} progress - User's progress object with tracking keys
- * @returns {boolean} True if user meets the threshold, false otherwise
- */
+
 export const checkBadgeEligibility = (badgeId, progress) => {
   const badge = getBadgeById(badgeId);
   if (!badge) {
     return false;
   }
 
-  const userProgress = progress[badge.trackingKey];
-  
-  // Handle different progress types
-  if (Array.isArray(userProgress)) {
-    // For sets (like cities_viewed), check the length
+  const userProgress = progress[badge.trackingKey];
+  if (Array.isArray(userProgress)) {
     return userProgress.length >= badge.threshold;
-  } else if (typeof userProgress === 'number') {
-    // For counters, check if it meets threshold
+  } else if (typeof userProgress === 'number') {
     return userProgress >= badge.threshold;
   }
   
   return false;
 };
 
-/**
- * Calculate progress percentage for a badge
- * @param {string} badgeId - The unique identifier of the badge
- * @param {Object} progress - User's progress object with tracking keys
- * @returns {Object} Object with current progress, threshold, and percentage
- */
+
 export const calculateProgress = (badgeId, progress) => {
   const badge = getBadgeById(badgeId);
   if (!badge) {
@@ -126,9 +105,7 @@ export const calculateProgress = (badgeId, progress) => {
   }
 
   const userProgress = progress[badge.trackingKey];
-  let current = 0;
-
-  // Handle different progress types
+  let current = 0;
   if (Array.isArray(userProgress)) {
     current = userProgress.length;
   } else if (typeof userProgress === 'number') {

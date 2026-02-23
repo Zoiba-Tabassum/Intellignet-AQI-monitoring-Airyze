@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear AIRYZE Storage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 500px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .success {
+            color: #10b981;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .info {
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        .info h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        .credentials {
+            background: #fef3c7;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌬️ AIRYZE Storage Manager</h1>
+        <p>Click the button below to clear your browser's localStorage and fix authentication issues.</p>
+        
+        <button onclick="clearStorage()">Clear Storage</button>
+        <button onclick="window.location.href='http://localhost:5173'">Go to App</button>
+        
+        <div id="message"></div>
+        
+        <div class="info">
+            <h3>Test User Credentials</h3>
+            <div class="credentials">
+                <strong>Email:</strong> test@airyze.com<br>
+                <strong>Password:</strong> test123
+            </div>
+            <p style="margin-top: 15px; font-size: 14px; color: #666;">
+                After clearing storage, use these credentials to log in to the app.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function clearStorage() {
+            localStorage.clear();
+            sessionStorage.clear();
+            
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerHTML = '<div class="success">✅ Storage cleared successfully!<br>You can now log in with the test credentials.</div>';
+            
+            setTimeout(() => {
+                window.location.href = 'http://localhost:5173';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

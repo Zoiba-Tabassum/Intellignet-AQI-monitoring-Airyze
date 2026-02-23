@@ -13,9 +13,7 @@ export default function Confetti({ active, onComplete }) {
 
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    // Create confetti particles
+    canvas.height = window.innerHeight;
     const colors = ['#3b82f6', '#6366f1', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981'];
     const particleCount = 150;
     
@@ -40,18 +38,13 @@ export default function Confetti({ active, onComplete }) {
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      particlesRef.current.forEach((particle) => {
-        // Update position
+      particlesRef.current.forEach((particle) => {
         particle.y += particle.speedY;
         particle.x += particle.speedX;
-        particle.rotation += particle.rotationSpeed;
-
-        // Fade out towards the end
+        particle.rotation += particle.rotationSpeed;
         if (progress > 0.7) {
           particle.opacity = 1 - (progress - 0.7) / 0.3;
-        }
-
-        // Draw particle
+        }
         ctx.save();
         ctx.translate(particle.x, particle.y);
         ctx.rotate((particle.rotation * Math.PI) / 180);

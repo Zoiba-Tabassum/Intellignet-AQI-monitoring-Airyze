@@ -6,9 +6,7 @@ import {
   Legend,
 } from "chart.js";
 
-ChartJS.register(ArcElement, Tooltip, Legend);
-
-// Beautiful light color palette for charts
+ChartJS.register(ArcElement, Tooltip, Legend);
 const CHART_COLORS = [
   "#93c5fd", // blue-300
   "#c4b5fd", // violet-300
@@ -22,13 +20,10 @@ const CHART_COLORS = [
   "#bef264", // lime-300
 ];
 
-export default function PollChart({ poll }) {
-  // Calculate total votes
+export default function PollChart({ poll }) {
   const totalVotes = poll.votes
     ? Object.values(poll.votes).reduce((sum, count) => sum + count, 0)
-    : 0;
-
-  // Prepare chart data
+    : 0;
   const chartData = {
     labels: poll.options,
     datasets: [

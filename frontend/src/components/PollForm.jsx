@@ -26,9 +26,7 @@ export default function PollForm({ user, onPollCreated }) {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    // Validation
+    e.preventDefault();
     if (!user) {
       setMessage({ type: "error", text: "Please log in to create a poll" });
       return;
@@ -54,18 +52,12 @@ export default function PollForm({ user, onPollCreated }) {
         options: validOptions.map(opt => opt.trim())
       });
       
-      setMessage({ type: "success", text: "Poll created successfully!" });
-      
-      // Clear form
+      setMessage({ type: "success", text: "Poll created successfully!" });
       setQuestion("");
-      setOptions(["", ""]);
-      
-      // Notify parent component
+      setOptions(["", ""]);
       if (onPollCreated) {
         onPollCreated(newPoll);
-      }
-
-      // Clear success message after 3 seconds
+      }
       setTimeout(() => {
         setMessage({ type: "", text: "" });
       }, 3000);

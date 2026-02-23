@@ -1,8 +1,7 @@
 import { BADGE_DEFINITIONS } from '../utils/badges';
 import BadgeCard from './BadgeCard';
 
-export default function BadgeGrid({ badges, progress, userProfile }) {
-  // Create a map of earned badges for quick lookup
+export default function BadgeGrid({ badges, progress, userProfile }) {
   const earnedBadgesMap = {};
   badges.forEach(badge => {
     earnedBadgesMap[badge.id || badge.name] = badge;

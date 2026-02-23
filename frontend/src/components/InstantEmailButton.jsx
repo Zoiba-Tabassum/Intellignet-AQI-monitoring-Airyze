@@ -17,9 +17,7 @@ export default function InstantEmailButton({ user, disabled = false }) {
       setMessage({
         type: 'success',
         text: 'Email sent successfully! Check your inbox.'
-      });
-
-      // Clear success message after 5 seconds
+      });
       setTimeout(() => {
         setMessage(null);
       }, 5000);
@@ -31,9 +29,7 @@ export default function InstantEmailButton({ user, disabled = false }) {
       setMessage({
         type: 'error',
         text: errorMessage
-      });
-
-      // Clear error message after 5 seconds
+      });
       setTimeout(() => {
         setMessage(null);
       }, 5000);

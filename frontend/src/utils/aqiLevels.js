@@ -1,4 +1,4 @@
-// ./utils/aqiLevels.js
+
 export function getAQIStatus(aqi) {
   switch (aqi) {
     case 1:

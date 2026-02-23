@@ -8,9 +8,7 @@ export default function BadgeCard({ badge, earned, progress, userProfile }) {
   const isEarned = earned !== null;
   const [congratsMessage, setCongratsMessage] = useState(null);
   const [loadingMessage, setLoadingMessage] = useState(false);
-  const [showTooltip, setShowTooltip] = useState(false);
-
-  // Load Gemini congratulations message when badge is earned
+  const [showTooltip, setShowTooltip] = useState(false);
   useEffect(() => {
     if (isEarned && !congratsMessage) {
       loadCongratsMessage();
@@ -43,8 +41,7 @@ export default function BadgeCard({ badge, earned, progress, userProfile }) {
         setCongratsMessage(response.data.message);
       }
     } catch (error) {
-      console.error('Error loading congratulations message:', error);
-      // Use fallback message
+      console.error('Error loading congratulations message:', error);
       setCongratsMessage(getFallbackMessage());
     } finally {
       setLoadingMessage(false);

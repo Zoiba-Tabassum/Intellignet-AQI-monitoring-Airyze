@@ -1,7 +1,4 @@
-/**
- * Quiz Content and Utilities
- * Defines all quiz content and helper functions for the Badges & Quizzes feature
- */
+
 
 export const QUIZ_DEFINITIONS = [
   {
@@ -667,21 +664,12 @@ export const QUIZ_DEFINITIONS = [
   }
 ];
 
-/**
- * Get a quiz by its ID
- * @param {string} quizId - The unique identifier of the quiz
- * @returns {Object|null} The quiz object or null if not found
- */
+
 export const getQuizById = (quizId) => {
   return QUIZ_DEFINITIONS.find(quiz => quiz.id === quizId) || null;
 };
 
-/**
- * Calculate the score for a completed quiz
- * @param {Array} answers - Array of answer objects with {questionId, selectedIndex, isCorrect}
- * @param {Object} quiz - The quiz object
- * @returns {Object} Score object with {correct, total, percentage}
- */
+
 export const calculateScore = (answers, quiz) => {
   if (!answers || !quiz || !quiz.questions) {
     return { correct: 0, total: 0, percentage: 0 };
@@ -698,37 +686,25 @@ export const calculateScore = (answers, quiz) => {
   };
 };
 
-/**
- * Get personalized quiz recommendation based on user profile
- * @param {Object} userProfile - User's health profile with age, conditions, activity level
- * @returns {Object|null} Recommended quiz object or null
- */
+
 export const getQuizRecommendation = (userProfile) => {
   if (!userProfile) {
     return QUIZ_DEFINITIONS.find(quiz => quiz.id === 'general_knowledge');
   }
 
-  const { age, healthConditions, activityLevel } = userProfile;
-
-  // Recommend based on health conditions
+  const { age, healthConditions, activityLevel } = userProfile;
   if (healthConditions && healthConditions.includes('asthma')) {
     return getQuizById('asthma_smart');
-  }
-
-  // Recommend based on age
+  }
   if (age && age >= 60) {
     return getQuizById('senior_safety');
   }
 
   if (age && age <= 12) {
     return getQuizById('kids_adventure');
-  }
-
-  // Recommend based on activity level
+  }
   if (activityLevel && (activityLevel === 'high' || activityLevel === 'athlete')) {
     return getQuizById('athlete_quiz');
-  }
-
-  // Default to general knowledge
+  }
   return getQuizById('general_knowledge');
 };

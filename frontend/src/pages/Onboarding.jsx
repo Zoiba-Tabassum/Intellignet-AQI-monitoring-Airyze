@@ -1,9 +1,4 @@
-/**
- * Onboarding Page
- * 
- * Collects health profile information from new users
- * Requirements: 2.1, 2.2, 2.3, 2.4
- */
+
 
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -19,16 +14,11 @@ export default function Onboarding({ user, onComplete }) {
     setLoading(true);
     setError(null);
 
-    try {
-      // Submit health profile to backend
-      await updateHealthProfile(formData);
-
-      // Notify parent component that onboarding is complete
+    try {
+      await updateHealthProfile(formData);
       if (onComplete) {
         await onComplete();
-      }
-
-      // Redirect to dashboard
+      }
       navigate('/dashboard');
     } catch (err) {
       console.error('Error saving health profile:', err);

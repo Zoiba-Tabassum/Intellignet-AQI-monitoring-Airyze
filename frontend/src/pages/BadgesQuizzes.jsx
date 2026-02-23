@@ -27,16 +27,10 @@ export default function BadgesQuizzes({ user, healthProfile }) {
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [loadingBadges, setLoadingBadges] = useState(true);
   const [syncing, setSyncing] = useState(false);
-  const audioRef = useRef(null);
-
-  // Load badges and progress on mount
+  const audioRef = useRef(null);
   useEffect(() => {
-    loadBadgesAndProgress();
-
-    // Set up badge earned callback
-    badgeTracker.onBadgeEarned = handleBadgeEarned;
-
-    // Set up sync callbacks
+    loadBadgesAndProgress();
+    badgeTracker.onBadgeEarned = handleBadgeEarned;
     badgeTracker.onSyncStart = () => setSyncing(true);
     badgeTracker.onSyncComplete = () => setSyncing(false);
 
@@ -48,9 +42,7 @@ export default function BadgesQuizzes({ user, healthProfile }) {
   }, []);
 
   const loadBadgesAndProgress = () => {
-    setLoadingBadges(true);
-    
-    // Simulate loading delay for smooth UX
+    setLoadingBadges(true);
     setTimeout(() => {
       const earnedBadges = badgeTracker.earnedBadges;
       const allProgress = badgeTracker.getAllProgress();
@@ -65,27 +57,18 @@ export default function BadgesQuizzes({ user, healthProfile }) {
     setNewlyEarnedBadge(badge);
     setShowCelebration(true);
     setShowConfetti(true);
-    loadBadgesAndProgress();
-
-    // Play sound effect if enabled
+    loadBadgesAndProgress();
     if (soundEnabled) {
       playBadgeSound();
-    }
-
-    // Load Gemini congratulations message
-    loadGeminiCongratulations(badge);
-
-    // Announce to screen readers
-    setAnnouncement(`Congratulations! You've earned the ${badge.name} badge. ${badge.description}`);
-
-    // Auto-hide celebration after 8 seconds
+    }
+    loadGeminiCongratulations(badge);
+    setAnnouncement(`Congratulations! You've earned the ${badge.name} badge. ${badge.description}`);
     setTimeout(() => {
       setShowCelebration(false);
     }, 8000);
   };
 
-  const playBadgeSound = () => {
-    // Create a simple success sound using Web Audio API
+  const playBadgeSound = () => {
     try {
       const audioContext = new (window.AudioContext || window.webkitAudioContext)();
       const oscillator = audioContext.createOscillator();
@@ -101,9 +84,7 @@ export default function BadgesQuizzes({ user, healthProfile }) {
       gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
 
       oscillator.start(audioContext.currentTime);
-      oscillator.stop(audioContext.currentTime + 0.5);
-
-      // Play a second note
+      oscillator.stop(audioContext.currentTime + 0.5);
       setTimeout(() => {
         const osc2 = audioContext.createOscillator();
         const gain2 = audioContext.createGain();
@@ -147,8 +128,7 @@ export default function BadgesQuizzes({ user, healthProfile }) {
         setGeminiMessage(response.data.message);
       }
     } catch (error) {
-      console.error('Error loading Gemini message:', error);
-      // Use fallback message
+      console.error('Error loading Gemini message:', error);
       setGeminiMessage(getFallbackMessage(badge));
     } finally {
       setLoadingGemini(false);
@@ -173,20 +153,14 @@ export default function BadgesQuizzes({ user, healthProfile }) {
   const handleQuizSelect = (quiz) => {
     setSelectedQuiz(quiz);
     setQuizInProgress(true);
-    setQuizResults(null);
-    
-    // Announce quiz start to screen readers
+    setQuizResults(null);
     setAnnouncement(`Starting ${quiz.title}. ${quiz.questions.length} questions.`);
   };
 
   const handleQuizComplete = (results) => {
     setQuizResults(results);
-    setQuizInProgress(false);
-    
-    // Announce quiz completion to screen readers
-    setAnnouncement(`Quiz complete! You scored ${results.score.percentage}%. ${results.score.correct} out of ${results.score.total} correct.`);
-    
-    // Track quiz completion for badge progress
+    setQuizInProgress(false);
+    setAnnouncement(`Quiz complete! You scored ${results.score.percentage}%. ${results.score.correct} out of ${results.score.total} correct.`);
     badgeTracker.trackAction('quiz_complete');
     loadBadgesAndProgress();
   };

@@ -16,23 +16,17 @@ export default function Quiz({ quiz, onComplete, userProfile }) {
   const [questionVisible, setQuestionVisible] = useState(true);
 
   const question = quiz.questions[currentQuestion];
-  const isLastQuestion = currentQuestion === quiz.questions.length - 1;
-
-  // Reset state when question changes with transition
+  const isLastQuestion = currentQuestion === quiz.questions.length - 1;
   useEffect(() => {
     setQuestionVisible(true);
     setSelectedAnswer(null);
     setShowExplanation(false);
     setEnhancedExplanation(null);
     setFocusedOption(0);
-  }, [currentQuestion]);
-
-  // Keyboard navigation for quiz options
+  }, [currentQuestion]);
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      // Only handle keyboard navigation if answer hasn't been selected
-      if (selectedAnswer !== null) {
-        // Allow Enter/Space to proceed to next question
+    const handleKeyDown = (e) => {
+      if (selectedAnswer !== null) {
         if (showExplanation && (e.key === 'Enter' || e.key === ' ')) {
           e.preventDefault();
           handleNext();
@@ -77,9 +71,7 @@ export default function Quiz({ quiz, onComplete, userProfile }) {
 
     const isCorrect = selectedIndex === question.correctIndex;
     setSelectedAnswer(selectedIndex);
-    setShowExplanation(true);
-
-    // Record answer
+    setShowExplanation(true);
     const answer = {
       questionId: question.id,
       selectedIndex,
@@ -89,16 +81,12 @@ export default function Quiz({ quiz, onComplete, userProfile }) {
       correctOption: question.options[question.correctIndex]
     };
 
-    setAnswers([...answers, answer]);
-
-    // Announce result to screen readers
+    setAnswers([...answers, answer]);
     if (isCorrect) {
       setAnnouncement(`Correct! ${question.explanation}`);
     } else {
       setAnnouncement(`Incorrect. The correct answer is: ${question.options[question.correctIndex]}. ${question.explanation}`);
-    }
-
-    // Load enhanced explanation from Gemini
+    }
     if (!isCorrect) {
       loadEnhancedExplanation(answer);
     }
@@ -131,8 +119,7 @@ export default function Quiz({ quiz, onComplete, userProfile }) {
         setEnhancedExplanation(response.data.explanation);
       }
     } catch (error) {
-      console.error('Error loading enhanced explanation:', error);
-      // Use basic explanation as fallback
+      console.error('Error loading enhanced explanation:', error);
       setEnhancedExplanation(question.explanation);
     } finally {
       setLoadingExplanation(false);
@@ -140,11 +127,8 @@ export default function Quiz({ quiz, onComplete, userProfile }) {
   };
 
   const handleNext = () => {
-    if (isLastQuestion) {
-      // Quiz complete - include the current answer
-      const finalAnswers = [...answers];
-      
-      // Fade out before showing results
+    if (isLastQuestion) {
+      const finalAnswers = [...answers];
       setIsTransitioning(true);
       setQuestionVisible(false);
       
@@ -155,15 +139,13 @@ export default function Quiz({ quiz, onComplete, userProfile }) {
           score: calculateScore(finalAnswers)
         });
       }, 300);
-    } else {
-      // Transition to next question
+    } else {
       setIsTransitioning(true);
       setQuestionVisible(false);
       
       setTimeout(() => {
         setCurrentQuestion(currentQuestion + 1);
-        setIsTransitioning(false);
-        // Announce next question to screen readers
+        setIsTransitioning(false);
         setAnnouncement(`Question ${currentQuestion + 2} of ${quiz.questions.length}`);
       }, 300);
     }

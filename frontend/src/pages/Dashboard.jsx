@@ -1,4 +1,4 @@
-// ./pages/Dashboard.jsx
+
 import { useState, useEffect } from "react";
 import MapView from "../components/MapView";
 import AQIInfo from "../components/aqiInfo";
@@ -24,20 +24,15 @@ export default function Dashboard({ user, healthProfile: initialHealthProfile })
   const [alertPrefs, setAlertPrefs] = useState(null);
   const [showAlertPrefs, setShowAlertPrefs] = useState(false);
   const [showChatbot, setShowChatbot] = useState(false);
-  const [badgeNotification, setBadgeNotification] = useState(null);
-
-  // Load health profile and alert preferences on mount
+  const [badgeNotification, setBadgeNotification] = useState(null);
   useEffect(() => {
     const loadUserData = async () => {
       if (user) {
-        try {
-          // Load health profile if not provided
+        try {
           if (!healthProfile) {
             const profileData = await getHealthProfile();
             setHealthProfile(profileData.health_profile);
-          }
-
-          // Load alert preferences
+          }
           const prefsData = await getAlertPreferences();
           setAlertPrefs(prefsData.alert_prefs);
         } catch (error) {
@@ -47,58 +42,40 @@ export default function Dashboard({ user, healthProfile: initialHealthProfile })
     };
 
     loadUserData();
-  }, [user, healthProfile]);
-
-  // Track AQI check on page load and set up badge unlock callback
+  }, [user, healthProfile]);
   useEffect(() => {
-    if (user) {
-      // Set up badge unlock callback
+    if (user) {
       badgeTracker.onBadgeEarned = (badge) => {
         setBadgeNotification({
           badge,
           timestamp: Date.now()
-        });
-        
-        // Auto-hide notification after 5 seconds
+        });
         setTimeout(() => {
           setBadgeNotification(null);
         }, 5000);
-      };
-
-      // Track AQI check
-      badgeTracker.trackAction('aqi_check');
-
-      // Check if user came from email alert tracking link
+      };
+      badgeTracker.trackAction('aqi_check');
       const urlParams = new URLSearchParams(window.location.search);
       if (urlParams.get('alert_opened') === 'true') {
-        badgeTracker.trackAction('alert_opened');
-        
-        // Clean up URL parameters
+        badgeTracker.trackAction('alert_opened');
         window.history.replaceState({}, document.title, window.location.pathname);
       }
-    }
-
-    // Cleanup callback on unmount
+    }
     return () => {
       if (badgeTracker.onBadgeEarned) {
         badgeTracker.onBadgeEarned = null;
       }
     };
-  }, [user]);
-
-  // Map click handler (MapView calls this)
+  }, [user]);
   const handleMapClick = async (lat, lon, data) => {
-    setCoords({ lat, lon });
-    // The MapView already attempted the fetch; but in case parent wants to fetch:
+    setCoords({ lat, lon });
     if (!data) {
       const res = await fetchAQI(lat, lon);
       setSelected(res);
       return;
     }
     setSelected(data);
-  };
-
-  // Auto-detect location
+  };
   const handleAutoDetect = () => {
     if (!navigator.geolocation) {
       alert("Geolocation is not supported by your browser");

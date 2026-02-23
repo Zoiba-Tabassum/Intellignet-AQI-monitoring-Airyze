@@ -1,7 +1,4 @@
-/**
- * BadgeTracker - Tracks user actions and manages badge progress
- * Handles local storage persistence and syncing to Supabase
- */
+
 
 import { BADGE_DEFINITIONS, checkBadgeEligibility } from './badges.js';
 import axios from 'axios';
@@ -21,10 +18,7 @@ class BadgeTracker {
     this.onSyncComplete = null; // Callback when sync completes
   }
 
-  /**
-   * Load progress from localStorage
-   * @returns {Object} Progress object with tracking keys
-   */
+  
   loadProgress() {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
@@ -33,9 +27,7 @@ class BadgeTracker {
       }
     } catch (error) {
       console.error('Error loading badge progress:', error);
-    }
-
-    // Default progress structure
+    }
     return {
       aqi_checks: 0,
       last_check_date: null,
@@ -48,10 +40,7 @@ class BadgeTracker {
     };
   }
 
-  /**
-   * Load earned badges from localStorage
-   * @returns {Array} Array of earned badge objects
-   */
+  
   loadEarnedBadges() {
     try {
       const stored = localStorage.getItem(EARNED_BADGES_KEY);
@@ -64,9 +53,7 @@ class BadgeTracker {
     return [];
   }
 
-  /**
-   * Save progress to localStorage
-   */
+  
   saveProgress() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.progress));
@@ -75,9 +62,7 @@ class BadgeTracker {
     }
   }
 
-  /**
-   * Save earned badges to localStorage
-   */
+  
   saveEarnedBadges() {
     try {
       localStorage.setItem(EARNED_BADGES_KEY, JSON.stringify(this.earnedBadges));
@@ -86,28 +71,19 @@ class BadgeTracker {
     }
   }
 
-  /**
-   * Initialize tracker with data from Supabase (called on login)
-   * @param {Object} userData - User data from backend including badges
-   */
+  
   initialize(userData) {
     if (userData.badges && Array.isArray(userData.badges)) {
       this.earnedBadges = userData.badges;
       this.saveEarnedBadges();
-    }
-
-    // Initialize progress from earned badges if available
+    }
     if (userData.progress) {
       this.progress = { ...this.progress, ...userData.progress };
       this.saveProgress();
     }
   }
 
-  /**
-   * Track a user action and update progress
-   * @param {string} actionType - Type of action (aqi_check, report_submit, etc.)
-   * @param {*} data - Additional data for the action (e.g., city name)
-   */
+  
   trackAction(actionType, data = null) {
     switch (actionType) {
       case 'aqi_check':
@@ -143,9 +119,7 @@ class BadgeTracker {
     this.scheduleSyncToSupabase();
   }
 
-  /**
-   * Update streak for consecutive AQI checks
-   */
+  
   updateStreak() {
     const today = new Date().toDateString();
     const lastCheck = this.progress.last_check_date;
@@ -156,26 +130,19 @@ class BadgeTracker {
       const diffTime = todayDate - lastCheckDate;
       const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
 
-      if (diffDays === 1) {
-        // Consecutive day - increment streak
+      if (diffDays === 1) {
         this.progress.aqi_checks += 1;
-      } else if (diffDays > 1) {
-        // Streak broken - reset to 1
+      } else if (diffDays > 1) {
         this.progress.aqi_checks = 1;
-      }
-      // If diffDays === 0, same day - don't increment
-    } else {
-      // First check ever
+      }
+    } else {
       this.progress.aqi_checks = 1;
     }
 
     this.progress.last_check_date = today;
   }
 
-  /**
-   * Increment a counter in progress
-   * @param {string} key - The tracking key to increment
-   */
+  
   incrementCounter(key) {
     if (typeof this.progress[key] === 'number') {
       this.progress[key] += 1;
@@ -184,35 +151,24 @@ class BadgeTracker {
     }
   }
 
-  /**
-   * Add an item to a set (array with unique values)
-   * @param {string} key - The tracking key for the set
-   * @param {*} value - The value to add to the set
-   */
+  
   addToSet(key, value) {
     if (!Array.isArray(this.progress[key])) {
       this.progress[key] = [];
-    }
-
-    // Only add if not already in the set
+    }
     if (!this.progress[key].includes(value)) {
       this.progress[key].push(value);
     }
   }
 
-  /**
-   * Check if any badges should be unlocked based on current progress
-   */
+  
   checkBadgeUnlocks() {
     const newlyEarned = [];
 
-    BADGE_DEFINITIONS.forEach(badge => {
-      // Skip if already earned
+    BADGE_DEFINITIONS.forEach(badge => {
       if (this.hasBadge(badge.id)) {
         return;
-      }
-
-      // Check if eligible
+      }
       if (checkBadgeEligibility(badge.id, this.progress)) {
         this.awardBadge(badge);
         newlyEarned.push(badge);
@@ -222,19 +178,12 @@ class BadgeTracker {
     return newlyEarned;
   }
 
-  /**
-   * Check if user has earned a specific badge
-   * @param {string} badgeId - The badge ID to check
-   * @returns {boolean} True if badge is earned
-   */
+  
   hasBadge(badgeId) {
     return this.earnedBadges.some(badge => badge.name === badgeId || badge.id === badgeId);
   }
 
-  /**
-   * Award a badge to the user
-   * @param {Object} badge - The badge definition object
-   */
+  
   awardBadge(badge) {
     const earnedBadge = {
       id: badge.id,
@@ -244,50 +193,35 @@ class BadgeTracker {
     };
 
     this.earnedBadges.push(earnedBadge);
-    this.saveEarnedBadges();
-
-    // Trigger celebration callback if set
+    this.saveEarnedBadges();
     if (this.onBadgeEarned) {
       this.onBadgeEarned(badge);
-    }
-
-    // Sync immediately when badge is earned
+    }
     this.syncToSupabase(true);
   }
 
-  /**
-   * Schedule a sync to Supabase with debouncing
-   * @param {boolean} immediate - If true, sync immediately without delay
-   */
-  scheduleSyncToSupabase(immediate = false) {
-    // Clear existing timeout
+  
+  scheduleSyncToSupabase(immediate = false) {
     if (this.syncTimeout) {
       clearTimeout(this.syncTimeout);
     }
 
     if (immediate) {
       this.syncToSupabase();
-    } else {
-      // Schedule sync after delay
+    } else {
       this.syncTimeout = setTimeout(() => {
         this.syncToSupabase();
       }, SYNC_DELAY);
     }
   }
 
-  /**
-   * Sync badges and progress to Supabase
-   * @param {boolean} immediate - If true, this is an immediate sync (badge earned)
-   * @returns {Promise} Promise that resolves when sync is complete
-   */
-  async syncToSupabase(immediate = false) {
-    // Notify sync start
+  
+  async syncToSupabase(immediate = false) {
     if (this.onSyncStart) {
       this.onSyncStart();
     }
 
-    try {
-      // Get user from localStorage
+    try {
       const userStr = localStorage.getItem('user');
       if (!userStr) {
         console.warn('No user found, skipping badge sync');
@@ -316,25 +250,18 @@ class BadgeTracker {
 
       if (immediate) {
         console.log('Badge earned - synced immediately to Supabase');
-      }
-
-      // Notify sync complete
+      }
       if (this.onSyncComplete) {
         this.onSyncComplete();
       }
 
       return response.data;
     } catch (error) {
-      console.error('Error syncing badges to Supabase:', error);
-      
-      // Notify sync complete even on error
+      console.error('Error syncing badges to Supabase:', error);
       if (this.onSyncComplete) {
         this.onSyncComplete();
-      }
-      
-      // Retry logic with exponential backoff
-      if (error.response?.status !== 401) {
-        // Don't retry on auth errors
+      }
+      if (error.response?.status !== 401) {
         this.retrySync();
       }
       
@@ -342,9 +269,7 @@ class BadgeTracker {
     }
   }
 
-  /**
-   * Retry sync with exponential backoff (up to 3 attempts)
-   */
+  
   retrySync(attempt = 1) {
     if (attempt > 3) {
       console.error('Max retry attempts reached for badge sync');
@@ -358,10 +283,7 @@ class BadgeTracker {
     }, delay);
   }
 
-  /**
-   * Get current progress for all badges
-   * @returns {Object} Object mapping badge IDs to progress info
-   */
+  
   getAllProgress() {
     const progressMap = {};
     
@@ -386,9 +308,7 @@ class BadgeTracker {
     return progressMap;
   }
 
-  /**
-   * Clear all local data (called on logout)
-   */
+  
   clear() {
     this.progress = this.loadProgress(); // Reset to defaults
     this.earnedBadges = [];
@@ -399,8 +319,6 @@ class BadgeTracker {
       clearTimeout(this.syncTimeout);
     }
   }
-}
-
-// Export singleton instance
+}
 export const badgeTracker = new BadgeTracker();
 export default BadgeTracker;

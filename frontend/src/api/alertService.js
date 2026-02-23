@@ -1,21 +1,12 @@
-/**
- * Alert Service
- * 
- * API service for managing email alerts
- * Requirements: FR-13
- */
+
 
 import axios from 'axios';
 
 const API_BASE_URL = 'http://localhost:5000';
 
-/**
- * Send instant email alert to user
- * @returns {Promise<Object>} Response with success status and AQI
- */
+
 export async function sendInstantAlert() {
-  try {
-    // Get current user from localStorage
+  try {
     const userStr = localStorage.getItem('user');
     if (!userStr) {
       throw new Error('User not authenticated');

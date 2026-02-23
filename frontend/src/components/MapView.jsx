@@ -1,4 +1,4 @@
-// ./components/MapView.jsx
+
 import {
   MapContainer,
   TileLayer,
@@ -12,9 +12,7 @@ import { useState, useEffect } from "react";
 import { fetchAQI } from "../api/aqiService";
 import { getAQIStatus } from "../utils/aqiLevels";
 import L from "leaflet";
-import axios from "axios";
-
-// Custom marker icons for reports
+import axios from "axios";
 const createReportIcon = (color) => {
   return L.divIcon({
     className: "custom-report-marker",
@@ -29,11 +27,9 @@ function LocationMarker({ onSelect, mode }) {
     click: async (e) => {
       const { lat, lng } = e.latlng;
       
-      if (mode === "reports") {
-        // For reports mode, just pass coordinates for location selection
+      if (mode === "reports") {
         onSelect(lat, lng);
-      } else {
-        // For AQI mode, fetch AQI data
+      } else {
         try {
           const result = await fetchAQI(lat, lng);
           onSelect(lat, lng, result);
@@ -74,25 +70,17 @@ export default function MapView({
   const [isSearching, setIsSearching] = useState(false);
   const [mapCenter, setMapCenter] = useState(null);
 
-  useEffect(() => {
-    // if parent passes onSelect it will handle fetching; keep internal state for visual feedback
-    // no-op
-  }, []);
-
-  // Parent-driven selection will call this onSelect handler (which we call only when map clicked)
+  useEffect(() => {
+  }, []);
   const handleSelect = async (lat, lon, data) => {
     setLocation([lat, lon]);
-    setAqiData(data && data.aqi ? data : null);
-
-    // If parent provided onSelect (Dashboard), call it so Dashboard can store details too
+    setAqiData(data && data.aqi ? data : null);
     if (typeof onSelect === "function") {
       onSelect(lat, lon, data);
     }
   };
 
-  const mapColor = aqiData ? getAQIStatus(aqiData.aqi).mapColor : "#777";
-
-  // Calculate marker color based on report age
+  const mapColor = aqiData ? getAQIStatus(aqiData.aqi).mapColor : "#777";
   const getReportMarkerColor = (timestamp) => {
     const now = new Date();
     const reportDate = new Date(timestamp);
@@ -117,9 +105,7 @@ export default function MapView({
     if (diffDays < 7) return `${diffDays} day${diffDays > 1 ? "s" : ""} ago`;
     
     return date.toLocaleDateString();
-  };
-
-  // Search for location using Nominatim API
+  };
   const handleSearch = async (e) => {
     e.preventDefault();
     if (!searchQuery.trim()) return;
@@ -143,9 +129,7 @@ export default function MapView({
     const lon = parseFloat(result.lon);
     setMapCenter([lat, lon]);
     setSearchResults([]);
-    setSearchQuery("");
-    
-    // Auto-select the location
+    setSearchQuery("");
     if (mode === "aqi") {
       try {
         const aqiResult = await fetchAQI(lat, lon);

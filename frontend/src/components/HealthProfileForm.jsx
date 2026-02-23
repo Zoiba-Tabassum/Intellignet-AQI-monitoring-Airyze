@@ -1,10 +1,4 @@
-/**
- * HealthProfileForm Component
- * 
- * Reusable form component for collecting user health profile information
- * Used in onboarding and profile editing
- * Requirements: 2.2
- */
+
 
 import { useState } from 'react';
 
@@ -105,11 +99,9 @@ export default function HealthProfileForm({ initialData = {}, onSubmit, submitLa
   const handleHealthConditionToggle = (value) => {
     let newConditions;
     
-    if (value === 'none') {
-      // If "none" is selected, clear all other conditions
+    if (value === 'none') {
       newConditions = formData.health_conditions.includes('none') ? [] : ['none'];
-    } else {
-      // Remove "none" if selecting any other condition
+    } else {
       newConditions = formData.health_conditions.filter(c => c !== 'none');
       
       if (newConditions.includes(value)) {

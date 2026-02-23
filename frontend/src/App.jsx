@@ -13,9 +13,7 @@ function App() {
   const [user, setUser] = useState(() => getCurrentUser());
   const [healthProfile, setHealthProfile] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [showAuthModal, setShowAuthModal] = useState(false);
-
-  // Check authentication and health profile on mount
+  const [showAuthModal, setShowAuthModal] = useState(false);
   useEffect(() => {
     const checkAuthAndProfile = async () => {
       const currentUser = getCurrentUser();
@@ -34,9 +32,7 @@ function App() {
     };
 
     checkAuthAndProfile();
-  }, []);
-
-  // Listen for auth changes
+  }, []);
   useEffect(() => {
     const handleAuthChange = async () => {
       const currentUser = getCurrentUser();
@@ -60,13 +56,11 @@ function App() {
 
   const handleAuthSuccess = (userData) => {
     setUser(userData);
-    setShowAuthModal(false);
-    // Dispatch custom event to notify all components
+    setShowAuthModal(false);
     window.dispatchEvent(new Event('authChange'));
   };
 
-  const handleOnboardingComplete = async () => {
-    // Refresh health profile after onboarding
+  const handleOnboardingComplete = async () => {
     if (user) {
       try {
         const profileData = await getHealthProfile();
@@ -81,28 +75,22 @@ function App() {
     try {
       await logoutUser();
       setUser(null);
-      setHealthProfile(null);
-      // Dispatch custom event to notify all components
+      setHealthProfile(null);
       window.dispatchEvent(new Event('authChange'));
     } catch (error) {
-      console.error('Error during logout:', error);
-      // Still clear state even if sync fails
+      console.error('Error during logout:', error);
       setUser(null);
       setHealthProfile(null);
       window.dispatchEvent(new Event('authChange'));
     }
-  };
-
-  // Show loading state while checking auth
+  };
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-xl text-gray-600">Loading...</div>
       </div>
     );
-  }
-
-  // Determine which page to show based on auth and profile status
+  }
   const getHomePage = () => {
     if (!user) {
       return <WelcomeScreen onAuthSuccess={handleAuthSuccess} />;

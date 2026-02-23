@@ -14,8 +14,7 @@ export default function QuizResults({ quiz, results, userProfile, onRetake, onCh
   const score = results.score || calculateScore(results.answers, quiz);
   const incorrectAnswers = results.answers.filter(a => !a.isCorrect);
 
-  useEffect(() => {
-    // Reveal score with delay for dramatic effect
+  useEffect(() => {
     setTimeout(() => {
       setScoreRevealed(true);
     }, 300);
@@ -56,8 +55,7 @@ export default function QuizResults({ quiz, results, userProfile, onRetake, onCh
         setFeedback(response.data.feedback);
       }
     } catch (error) {
-      console.error('Error loading quiz feedback:', error);
-      // Use fallback feedback
+      console.error('Error loading quiz feedback:', error);
       setFeedback(getFallbackFeedback());
     } finally {
       setLoadingFeedback(false);
@@ -84,9 +82,7 @@ export default function QuizResults({ quiz, results, userProfile, onRetake, onCh
       if (!completed.includes(quiz.id)) {
         completed.push(quiz.id);
         localStorage.setItem('completed_quizzes', JSON.stringify(completed));
-      }
-
-      // Save quiz score
+      }
       const scoresKey = 'quiz_scores';
       const scoresStored = localStorage.getItem(scoresKey);
       const scores = scoresStored ? JSON.parse(scoresStored) : {};
@@ -105,9 +101,7 @@ export default function QuizResults({ quiz, results, userProfile, onRetake, onCh
   const checkBadgeUnlock = () => {
     try {
       const stored = localStorage.getItem('completed_quizzes');
-      const completed = stored ? JSON.parse(stored) : [];
-      
-      // Check if Quiz Master badge should be unlocked (3+ quizzes)
+      const completed = stored ? JSON.parse(stored) : [];
       if (completed.length >= 3) {
         setShowBadgeUnlock(true);
       }
@@ -278,9 +272,7 @@ export default function QuizResults({ quiz, results, userProfile, onRetake, onCh
   );
 
   function getHealthTips() {
-    const tips = [];
-    
-    // Quiz-specific tips
+    const tips = [];
     if (quiz.id === 'asthma_smart') {
       tips.push('Always carry your rescue inhaler when AQI is moderate or higher');
       tips.push('Use an N95 mask when outdoor air quality is poor');

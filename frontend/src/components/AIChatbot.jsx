@@ -13,14 +13,10 @@ export default function AIChatbot({ currentAQI, city, pollutants, onClose }) {
   const [loading, setLoading] = useState(false);
   const [sessionId] = useState(() => `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`);
   const messagesEndRef = useRef(null);
-  const inputRef = useRef(null);
-
-  // Scroll to bottom when messages change
+  const inputRef = useRef(null);
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
-
-  // Focus input on mount
+  }, [messages]);
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
@@ -29,25 +25,18 @@ export default function AIChatbot({ currentAQI, city, pollutants, onClose }) {
     if (!input.trim() || loading) return;
 
     const userMessage = input.trim();
-    setInput('');
-    
-    // Add user message
+    setInput('');
     setMessages(prev => [...prev, { role: 'user', content: userMessage }]);
     setLoading(true);
 
-    try {
-      // Prepare context
+    try {
       const context = {};
       if (currentAQI) {
         context.currentAQI = currentAQI;
         context.city = city;
         context.pollutants = pollutants;
-      }
-
-      // Send to API
-      const response = await sendChatMessage(userMessage, sessionId, context);
-      
-      // Add AI response
+      }
+      const response = await sendChatMessage(userMessage, sessionId, context);
       setMessages(prev => [...prev, { 
         role: 'assistant', 
         content: response.response 
@@ -82,9 +71,7 @@ export default function AIChatbot({ currentAQI, city, pollutants, onClose }) {
       e.preventDefault();
       handleSend();
     }
-  };
-
-  // Quick question suggestions
+  };
   const suggestions = [
     "What does AQI mean?",
     "How can I protect myself from air pollution?",

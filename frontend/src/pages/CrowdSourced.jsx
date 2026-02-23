@@ -19,9 +19,7 @@ export default function CrowdSourced() {
   const [isPollsExpanded, setIsPollsExpanded] = useState(true);
   const [selectedLocation, setSelectedLocation] = useState(null);
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  // Check for logged in user on mount and listen for auth changes
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
     const currentUser = getCurrentUser();
     setUser(currentUser);
@@ -32,9 +30,7 @@ export default function CrowdSourced() {
 
     window.addEventListener('authChange', handleAuthChange);
     return () => window.removeEventListener('authChange', handleAuthChange);
-  }, []);
-
-  // Fetch reports and polls on component mount
+  }, []);
   useEffect(() => {
     async function fetchData() {
       try {
@@ -53,9 +49,7 @@ export default function CrowdSourced() {
       }
     }
     fetchData();
-  }, []);
-
-  // Implement search filtering logic for reports (case-insensitive)
+  }, []);
   useEffect(() => {
     if (!reportSearchQuery.trim()) {
       setFilteredReports(reports);
@@ -66,9 +60,7 @@ export default function CrowdSourced() {
       );
       setFilteredReports(filtered);
     }
-  }, [reportSearchQuery, reports]);
-
-  // Implement search filtering logic for polls (case-insensitive)
+  }, [reportSearchQuery, reports]);
   useEffect(() => {
     if (!pollSearchQuery.trim()) {
       setFilteredPolls(polls);
@@ -79,44 +71,30 @@ export default function CrowdSourced() {
       );
       setFilteredPolls(filtered);
     }
-  }, [pollSearchQuery, polls]);
-
-  // Handle map click for location selection
+  }, [pollSearchQuery, polls]);
   const handleMapClick = (lat, lon) => {
     setSelectedLocation({ lat, lon });
-  };
-
-  // Handle successful report submission
+  };
   const handleReportSubmitted = (newReport) => {
     setReports([newReport, ...reports]);
-    setSelectedLocation(null);
-    
-    // Track report submission for badge progress
+    setSelectedLocation(null);
     if (user) {
       badgeTracker.trackAction('report_submit');
     }
-  };
-
-  // Handle successful poll creation
+  };
   const handlePollCreated = (newPoll) => {
     setPolls([newPoll, ...polls]);
-  };
-
-  // Handle vote updates
+  };
   const handleVoteUpdate = (reportId, upvotes, downvotes, voteType) => {
     setReports((prevReports) =>
       prevReports.map((report) =>
         report.id === reportId ? { ...report, upvotes, downvotes } : report
       )
-    );
-    
-    // Track vote for badge progress
+    );
     if (user && voteType) {
       badgeTracker.trackAction(voteType);
     }
-  };
-
-  // Handle poll vote submission
+  };
   const handlePollVoted = (pollId, updatedVotes) => {
     setPolls((prevPolls) =>
       prevPolls.map((poll) =>

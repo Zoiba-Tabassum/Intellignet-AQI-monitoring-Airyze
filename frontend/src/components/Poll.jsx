@@ -6,9 +6,7 @@ export default function Poll({ poll, user, onVoted }) {
   const [selectedOption, setSelectedOption] = useState("");
   const [userVote, setUserVote] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [message, setMessage] = useState("");
-
-  // Check if user has already voted on this poll
+  const [message, setMessage] = useState("");
   useEffect(() => {
     async function checkUserVote() {
       if (user && poll.id) {
@@ -18,8 +16,7 @@ export default function Poll({ poll, user, onVoted }) {
             setUserVote(vote.option);
             setSelectedOption(vote.option);
           }
-        } catch {
-          // User hasn't voted yet, which is fine
+        } catch {
           console.log("No previous vote found");
         }
       }
@@ -52,19 +49,14 @@ export default function Poll({ poll, user, onVoted }) {
       const result = await submitVote(poll.id, selectedOption);
       
       setUserVote(selectedOption);
-      setMessage("Vote submitted successfully!");
-
-      // Notify parent component to update poll votes
+      setMessage("Vote submitted successfully!");
       if (onVoted && result.poll) {
         onVoted(poll.id, result.poll.votes);
-      }
-
-      // Clear success message after 3 seconds
+      }
       setTimeout(() => {
         setMessage("");
       }, 3000);
-    } catch (error) {
-      // Handle different error types
+    } catch (error) {
       if (error.response?.status === 409) {
         setMessage("Sorry, You can only Vote Once");
       } else if (error.response?.data?.error) {
@@ -75,9 +67,7 @@ export default function Poll({ poll, user, onVoted }) {
     } finally {
       setIsSubmitting(false);
     }
-  };
-
-  // Calculate total votes
+  };
   const totalVotes = poll.votes
     ? Object.values(poll.votes).reduce((sum, count) => sum + count, 0)
     : 0;

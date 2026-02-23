@@ -48,9 +48,7 @@ export default function AlertPreferencesModal({ isOpen, onClose, user }) {
 
       await updateAlertPreferences(preferences);
 
-      setSuccess(true);
-      
-      // Close modal after 1.5 seconds
+      setSuccess(true);
       setTimeout(() => {
         onClose();
         setSuccess(false);

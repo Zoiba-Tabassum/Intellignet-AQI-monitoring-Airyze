@@ -1,9 +1,4 @@
-/**
- * AlertSettings Component
- * 
- * Allows users to configure email alert preferences
- * Requirements: FR-9, FR-10
- */
+
 
 import { useState, useEffect } from 'react';
 import { getAlertPreferences, updateAlertPreferences } from '../api/profileService';
@@ -17,9 +12,7 @@ export default function AlertSettings() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
-  const [saved, setSaved] = useState(false);
-
-  // Fetch current preferences on mount
+  const [saved, setSaved] = useState(false);
   useEffect(() => {
     const fetchPreferences = async () => {
       try {

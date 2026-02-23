@@ -1,4 +1,4 @@
-// ./components/cityAQIGrid.jsx
+
 import React, { useState, useEffect, useCallback } from "react";
 import { getAQIStatus } from "../utils/aqiLevels";
 import { badgeTracker } from "../utils/badgeTracker";
@@ -15,9 +15,7 @@ export default function CityAQIGrid({
     try {
       const res = await fetch(fetchUrl);
       const data = await res.json();
-      setCities(data || []);
-      
-      // Track city views for badge progress
+      setCities(data || []);
       if (data && data.length > 0) {
         data.forEach(city => {
           badgeTracker.trackAction('city_view', city.name);
@@ -28,14 +26,11 @@ export default function CityAQIGrid({
     }
   }, [fetchUrl]);
 
-  useEffect(() => {
-    // Initial fetch
+  useEffect(() => {
     let mounted = true;
     fetchCities().then(() => {
       if (!mounted) return;
-    });
-    
-    // Set up interval for periodic updates
+    });
     const t = setInterval(() => {
       fetchCities();
     }, 5 * 60 * 1000);
@@ -44,9 +39,7 @@ export default function CityAQIGrid({
       mounted = false;
       clearInterval(t);
     };
-  }, [fetchCities]);
-
-  // Search for cities using Nominatim and fetch their AQI
+  }, [fetchCities]);
   useEffect(() => {
     async function searchCities() {
       if (!searchQuery.trim()) {
@@ -55,14 +48,11 @@ export default function CityAQIGrid({
       }
 
       setIsSearching(true);
-      try {
-        // Search for cities using Nominatim
+      try {
         const searchResponse = await fetch(
           `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}&limit=10&featuretype=city`
         );
-        const searchResults = await searchResponse.json();
-
-        // Fetch AQI for each result
+        const searchResults = await searchResponse.json();
         const citiesWithAQI = await Promise.all(
           searchResults.slice(0, 8).map(async (result) => {
             try {
@@ -86,9 +76,7 @@ export default function CityAQIGrid({
         );
 
         const validCities = citiesWithAQI.filter(city => city !== null);
-        setSearchedCities(validCities);
-        
-        // Track searched city views for badge progress
+        setSearchedCities(validCities);
         validCities.forEach(city => {
           badgeTracker.trackAction('city_view', city.name);
         });
@@ -101,9 +89,7 @@ export default function CityAQIGrid({
 
     const debounceTimer = setTimeout(searchCities, 500);
     return () => clearTimeout(debounceTimer);
-  }, [searchQuery]);
-
-  // Use searched cities if query exists, otherwise use default cities
+  }, [searchQuery]);
   const displayCities = searchQuery.trim() ? searchedCities : cities;
 
   return (

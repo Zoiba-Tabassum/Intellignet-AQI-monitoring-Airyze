@@ -1,4 +1,4 @@
-// ./components/aqiInfo.jsx
+
 import { getAQIStatus } from "../utils/aqiLevels";
 
 function SmallStat({ label, value, className = "", style }) {

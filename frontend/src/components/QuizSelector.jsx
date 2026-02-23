@@ -49,8 +49,7 @@ export default function QuizSelector({ onSelect, userProfile }) {
         setRecommendedQuiz(response.data.recommendation);
       }
     } catch (error) {
-      console.error('Error loading quiz recommendation:', error);
-      // Use fallback recommendation
+      console.error('Error loading quiz recommendation:', error);
       const fallback = getQuizRecommendation(userProfile);
       if (fallback) {
         setRecommendedQuiz({

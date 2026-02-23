@@ -1,4 +1,4 @@
-// ./components/Recommendations.jsx
+
 import { useState, useEffect } from "react";
 import { getAQIStatus } from "../utils/aqiLevels";
 import { getPersonalizedRecommendations } from "../api/personalizationService";
@@ -53,9 +53,7 @@ export default function Recommendations({ data, healthProfile }) {
     ],
   };
 
-  const tips = tipsByLevel[aqi] || tipsByLevel[0];
-
-  // Load completed quizzes from localStorage
+  const tips = tipsByLevel[aqi] || tipsByLevel[0];
   useEffect(() => {
     try {
       const stored = localStorage.getItem('completed_quizzes');
@@ -68,9 +66,7 @@ export default function Recommendations({ data, healthProfile }) {
     } catch (error) {
       console.error('Error loading quiz data:', error);
     }
-  }, []);
-
-  // Fetch personalized recommendations when data, healthProfile, or quizzes change
+  }, []);
   useEffect(() => {
     const fetchRecommendations = async () => {
       if (!data || !data.aqi) return;
@@ -78,8 +74,7 @@ export default function Recommendations({ data, healthProfile }) {
       setLoading(true);
       setError(null);
       
-      try {
-        // Include quiz data in the request
+      try {
         const result = await getPersonalizedRecommendations(
           healthProfile, 
           data,
@@ -89,17 +84,14 @@ export default function Recommendations({ data, healthProfile }) {
         setRecommendations(result);
       } catch (err) {
         console.error('Failed to fetch personalized recommendations:', err);
-        setError(err);
-        // Will fall back to default tips
+        setError(err);
       } finally {
         setLoading(false);
       }
     };
 
     fetchRecommendations();
-  }, [data, healthProfile, completedQuizzes, quizScores]);
-
-  // Determine which tips to display
+  }, [data, healthProfile, completedQuizzes, quizScores]);
   const displayTips = recommendations 
     ? [...(recommendations.general || []), ...(recommendations.health_specific || [])]
     : tips;

@@ -11,18 +11,14 @@ export default function BadgeCollectionSummary({ badges, userProfile }) {
 
   const totalBadges = BADGE_DEFINITIONS.length;
   const earnedCount = badges.length;
-  const completionPercentage = Math.round((earnedCount / totalBadges) * 100);
-  
-  // Get most recent badge
+  const completionPercentage = Math.round((earnedCount / totalBadges) * 100);
   const mostRecentBadge = badges.length > 0 
     ? badges.reduce((latest, badge) => {
         const latestDate = new Date(latest.earned);
         const currentDate = new Date(badge.earned);
         return currentDate > latestDate ? badge : latest;
       })
-    : null;
-
-  // Load Gemini summary on mount
+    : null;
   useEffect(() => {
     loadGeminiSummary();
   }, [earnedCount]);
@@ -48,8 +44,7 @@ export default function BadgeCollectionSummary({ badges, userProfile }) {
         setSummary(response.data.summary);
       }
     } catch (error) {
-      console.error('Error loading badge summary:', error);
-      // Use fallback message
+      console.error('Error loading badge summary:', error);
       setSummary(getFallbackSummary());
     } finally {
       setLoadingSummary(false);

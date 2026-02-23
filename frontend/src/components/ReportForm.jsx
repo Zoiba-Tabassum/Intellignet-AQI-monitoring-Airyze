@@ -6,9 +6,7 @@ export default function ReportForm({ user, selectedLocation, onReportSubmitted }
   const [photoUrl, setPhotoUrl] = useState("");
   const [location, setLocation] = useState({ lat: null, lon: null });
   const [message, setMessage] = useState({ type: "", text: "" });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  // Update location when selectedLocation changes
+  const [isSubmitting, setIsSubmitting] = useState(false);
   useEffect(() => {
     if (selectedLocation) {
       setLocation(selectedLocation);
@@ -16,9 +14,7 @@ export default function ReportForm({ user, selectedLocation, onReportSubmitted }
   }, [selectedLocation]);
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    // Validation
+    e.preventDefault();
     if (!user) {
       setMessage({ type: "error", text: "Please log in to submit a report" });
       return;
@@ -45,22 +41,14 @@ export default function ReportForm({ user, selectedLocation, onReportSubmitted }
         lon: location.lon,
       };
 
-      const newReport = await createReport(reportData);
-      
-      // Show success message
-      setMessage({ type: "success", text: "Report submitted successfully!" });
-      
-      // Clear form
+      const newReport = await createReport(reportData);
+      setMessage({ type: "success", text: "Report submitted successfully!" });
       setDescription("");
       setPhotoUrl("");
-      setLocation({ lat: null, lon: null });
-      
-      // Notify parent component
+      setLocation({ lat: null, lon: null });
       if (onReportSubmitted) {
         onReportSubmitted(newReport);
-      }
-
-      // Clear success message after 3 seconds
+      }
       setTimeout(() => {
         setMessage({ type: "", text: "" });
       }, 3000);

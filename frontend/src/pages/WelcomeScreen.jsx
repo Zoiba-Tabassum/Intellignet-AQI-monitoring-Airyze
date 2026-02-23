@@ -1,10 +1,4 @@
-/**
- * WelcomeScreen Component
- * 
- * Landing page for non-authenticated users
- * Shows hero section and triggers authentication modal
- * Requirements: 1.1, 1.2
- */
+
 
 import { useState } from 'react';
 import AuthModal from '../components/AuthModal';

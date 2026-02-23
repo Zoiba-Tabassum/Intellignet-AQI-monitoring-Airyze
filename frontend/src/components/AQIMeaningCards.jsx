@@ -1,4 +1,4 @@
-// ./components/AQIMeaningCards.jsx
+
 import React from "react";
 import { getAQIStatus } from "../utils/aqiLevels";
 

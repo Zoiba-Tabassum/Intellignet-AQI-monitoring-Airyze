@@ -40,9 +40,7 @@ export default function DailyAQILineChart({ lat, lon }) {
 
   useEffect(() => {
     async function load() {
-      setLoading(true);
-      
-      // If lat/lon provided, fetch history for that location
+      setLoading(true);
       if (lat && lon) {
         try {
           const response = await fetch(`http://localhost:5000/api/history?lat=${lat}&lon=${lon}`);
@@ -77,8 +75,7 @@ export default function DailyAQILineChart({ lat, lon }) {
             setShowingLocation(true);
             setLoading(false);
             return;
-          } else {
-            // No data available for this location, fall back to cities
+          } else {
             setShowingLocation(false);
           }
         } catch (error) {
@@ -87,9 +84,7 @@ export default function DailyAQILineChart({ lat, lon }) {
         }
       } else {
         setShowingLocation(false);
-      }
-      
-      // Load all major cities history (default view or fallback)
+      }
       try {
         const majorCities = [
           { name: 'Karachi', lat: 24.8607, lon: 67.0011 },

@@ -2,9 +2,7 @@ import axios from 'axios';
 
 const API_URL = 'http://localhost:5000/api/personalization';
 
-/**
- * Get personalized recommendations based on health profile, AQI, and quiz history
- */
+
 export async function getPersonalizedRecommendations(healthProfile, aqiData, completedQuizzes = [], quizScores = {}) {
   try {
     const response = await axios.post(`${API_URL}/recommendations`, {
@@ -22,9 +20,7 @@ export async function getPersonalizedRecommendations(healthProfile, aqiData, com
   }
 }
 
-/**
- * Generate personalized welcome message
- */
+
 export async function generateWelcomeMessage(healthProfile, currentAQI) {
   try {
     const response = await axios.post(`${API_URL}/welcome`, {

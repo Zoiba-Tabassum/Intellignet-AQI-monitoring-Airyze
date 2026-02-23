@@ -3,9 +3,7 @@ import { upvoteReport, downvoteReport, getUserReportVote } from "../api/userRepo
 
 export default function ReportList({ reports, user, onVoteUpdate }) {
   const [votingReportId, setVotingReportId] = useState(null);
-  const [userVotes, setUserVotes] = useState({});
-
-  // Fetch user's votes for all reports
+  const [userVotes, setUserVotes] = useState({});
   useEffect(() => {
     async function fetchUserVotes() {
       if (!user || !reports.length) return;
@@ -18,8 +16,7 @@ export default function ReportList({ reports, user, onVoteUpdate }) {
             if (vote) {
               votes[report.id] = vote.vote_type;
             }
-          } catch {
-            // User hasn't voted on this report
+          } catch {
           }
         })
       );
@@ -32,18 +29,14 @@ export default function ReportList({ reports, user, onVoteUpdate }) {
     if (!user) {
       alert("Please log in to vote on reports");
       return;
-    }
-
-    // Prevent double-clicking
+    }
     if (votingReportId === reportId) {
       return;
     }
 
     try {
       setVotingReportId(reportId);
-      const result = await upvoteReport(reportId);
-      
-      // Update user vote state
+      const result = await upvoteReport(reportId);
       if (result.action === 'removed') {
         setUserVotes(prev => {
           const newVotes = { ...prev };
@@ -52,9 +45,7 @@ export default function ReportList({ reports, user, onVoteUpdate }) {
         });
       } else {
         setUserVotes(prev => ({ ...prev, [reportId]: 'upvote' }));
-      }
-      
-      // Update parent with new vote counts
+      }
       if (onVoteUpdate && result.report) {
         onVoteUpdate(reportId, result.report.upvotes, result.report.downvotes, result.action === 'removed' ? null : 'upvote');
       }
@@ -70,18 +61,14 @@ export default function ReportList({ reports, user, onVoteUpdate }) {
     if (!user) {
       alert("Please log in to vote on reports");
       return;
-    }
-
-    // Prevent double-clicking
+    }
     if (votingReportId === reportId) {
       return;
     }
 
     try {
       setVotingReportId(reportId);
-      const result = await downvoteReport(reportId);
-      
-      // Update user vote state
+      const result = await downvoteReport(reportId);
       if (result.action === 'removed') {
         setUserVotes(prev => {
           const newVotes = { ...prev };
@@ -90,9 +77,7 @@ export default function ReportList({ reports, user, onVoteUpdate }) {
         });
       } else {
         setUserVotes(prev => ({ ...prev, [reportId]: 'downvote' }));
-      }
-      
-      // Update parent with new vote counts
+      }
       if (onVoteUpdate && result.report) {
         onVoteUpdate(reportId, result.report.upvotes, result.report.downvotes, result.action === 'removed' ? null : 'downvote');
       }
